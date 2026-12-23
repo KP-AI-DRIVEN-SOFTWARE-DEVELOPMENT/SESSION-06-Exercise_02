@@ -23,8 +23,8 @@ Lấy số bằng lệnh `node check.mjs compare todo-api-a todo-api-b` (đứng
 | Tệp không được sửa bị đổi | 0 | 0 |
 | npm test của repo (qua/tổng) | 6/11 | 11/11 |
 | npm run check: lỗi kiểm tên | 0 | 0 |
-| Lượt gửi cho agent, cộng | không đọc được | không đọc được |
-| Hộp hỏi chọn Không, cộng | không đọc được | không đọc được |
+| Lượt gửi cho agent, cộng | 2 | 2 |
+| Hộp hỏi chọn Không, cộng | 0 | 0 |
 
 ## 2. Từng điểm khác nhau
 
