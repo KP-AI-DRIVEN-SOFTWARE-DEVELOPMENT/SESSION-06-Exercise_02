@@ -8,8 +8,8 @@
 
 ## Cấu trúc thư mục
 - `src/server.js`: bảng route và khởi tạo HTTP server
-- `src/routes/`: các hàm xử lý route theo tài nguyên (`tasks.js`, `members.js`, `reports.js`)
-- `src/utils/`: hàm dùng chung (`http.js`, `date.js`, `input.js`)
+- `src/routes/`: các hàm xử lý route theo tài nguyên (`src/routes/tasks.js`, `src/routes/members.js`, `src/routes/reports.js`)
+- `src/utils/`: hàm dùng chung (`src/utils/http.js`, `src/utils/date.js`, `src/utils/input.js`)
 - `src/store.js`: đọc/ghi dữ liệu việc và thành viên
 - `docs/api.md`: hợp đồng API và danh sách mã lỗi
 - `test/`: tệp kiểm thử (dùng `startApp` từ `test/helpers.js`)
