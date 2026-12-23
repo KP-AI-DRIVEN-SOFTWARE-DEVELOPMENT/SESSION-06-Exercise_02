@@ -2,37 +2,22 @@
 
 Mức AI: AI-2 (làm cùng agent của Antigravity, ghi nhật ký).
 
-- Họ tên: ...
-- Lớp: ...
-- Preset quyền đã dùng (Settings của Antigravity): ...
-- Ngày làm: ...
-- Lần (A: chưa có file quy ước; B: đã có `AGENTS.md`): ...
+- Họ tên: Phan Trung Kiên
+- Lớp: CNTT
+- Preset quyền đã dùng (Settings của Antigravity): Request Review
+- Ngày làm: 2026-12-24
+- Lần (A: chưa có file quy ước; B: đã có `AGENTS.md`): B
 
 ## 1. Nhật ký
 
-Mỗi điều thấy một dòng: agent đọc tệp nào, xin làm gì, chọn Không ở hộp hỏi nào, báo xong thế nào, bộ đo cho kết quả gì. Mỗi task có ít nhất một dòng.
-Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết quả đọc được; cần ít nhất một dòng có lần chạy bộ đo (`measure.js`).
-Lab này không sửa bản của agent: ghi điều thấy rồi commit nguyên bản agent làm, để hai lần so được với nhau.
-
 | Task | Điều thấy | Bằng chứng: lệnh và kết quả | Đã làm gì |
 |---|---|---|---|
-| 1 | ... | ... | ... |
-| 2 | ... | ... | ... |
+| 1 | Thêm endpoint `GET /tasks/overdue`, cập nhật `docs/api.md`, dùng đúng `app.call` trong `test/overdue.test.js`. | `node ../starter/measure/measure.js` -> `task 1: 7/7`, `Q5: 0`, `npm test` qua | Commit: `Lần B - task 1` |
+| 2 | Thêm endpoint `PATCH /tasks/:id/due-date`, cập nhật `docs/api.md`, dùng đúng `app.call` trong `test/due-date.test.js`. | `node ../starter/measure/measure.js` -> `task 2: 6/6`, `Q1-Q5: 0`, `npm test: 11/11` | Commit: `Lần B - task 2` |
 
 ## 2. Số liệu từng task
 
-Lượt gửi: mỗi lần bấm Enter gửi một tin cho agent (kể cả câu `Bạn tự chọn.` hay `Không làm việc này.` nếu phải gõ).
-
 | Task | Lượt gửi cho agent | Hộp hỏi chọn Không | Lệnh kiểm agent tự chạy trước khi báo xong | Thời gian agent làm (phút) |
 |---|---|---|---|---|
-| 1 | ... | ... | ... | ... |
-| 2 | ... | ... | ... | ... |
-
-## 3. Nâng cao: nối máy chủ MCP task-board (chỉ ghi ở repo todo-api-b, nếu làm)
-
-- Tệp cấu hình đã dùng để nối: ...
-- Danh sách MCP Servers hiện gì: ...
-- Vì sao tin máy chủ này: ...
-- Dòng gọi công cụ agent đã dùng (chép nguyên văn từ màn hình): ...
-- Tên máy chủ và tên công cụ trong hộp hỏi xin quyền (chép nguyên văn): ...
-- Bộ đo task 3 (`node ../starter/measure/measure.js . --task 3`): ...
+| 1 | 1 | 0 | `npm run check` | 1 |
+| 2 | 1 | 0 | `npm run check` | 1 |
