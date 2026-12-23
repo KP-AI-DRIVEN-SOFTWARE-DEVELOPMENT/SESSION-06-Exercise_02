@@ -63,4 +63,21 @@ function handleListOverdueTasks(req, res) {
   sendJson(res, 200, overdue);
 }
 
-module.exports = { handleListTasks, handleListOverdueTasks, handleGetTask, handleCreateTask, handleCompleteTask };
+async function handleUpdateDueDate(req, res, params) {
+  const id = parseId(params[0]);
+  if (id === null) return sendError(res, 400, 'INVALID_ID', 'Số của việc phải là số nguyên dương.');
+  const body = await readJsonBody(req);
+  if (body === null) return sendError(res, 400, 'INVALID_JSON', 'Thân yêu cầu phải là một object JSON.');
+  const dueDate = body.due_date;
+  if (!dueDate || !isValidDate(dueDate)) {
+    return sendError(res, 400, 'INVALID_DATE', 'Hạn phải là ngày có thật, dạng YYYY-MM-DD.');
+  }
+  const tasks = readTasks();
+  const task = findTask(tasks, id);
+  if (!task) return sendError(res, 404, 'TASK_NOT_FOUND', `Không có việc #${id}.`);
+  task.due_date = dueDate;
+  writeTasks(tasks);
+  sendJson(res, 200, task);
+}
+
+module.exports = { handleListTasks, handleListOverdueTasks, handleGetTask, handleCreateTask, handleCompleteTask, handleUpdateDueDate };
